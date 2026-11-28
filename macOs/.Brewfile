@@ -1,5 +1,9 @@
 tap "1broseidon/tap", trusted: { formulae: ["ketch"] }
+tap "anomalyco/tap"
+tap "lizardbyte/homebrew", "https://github.com/LizardByte/homebrew-homebrew", trusted: true
+tap "rjyo/moshi", trusted: true
 tap "schpet/tap"
+tap "stablyai/orca"
 tap "stripe/stripe-cli", trusted: true
 # Codec library for encoding and decoding AV1 video streams
 brew "aom"
@@ -37,20 +41,16 @@ brew "libssh2"
 brew "libtool"
 # Libraries to talk to Microsoft SQL Server and Sybase databases
 brew "freetds"
+# Library for encoding and decoding .avif files
+brew "libavif"
 # Image format providing lossless and lossy compression for web images
 brew "webp"
 # TIFF library and utilities
 brew "libtiff"
-# New file format for still image compression
-brew "jpeg-xl"
-# Library for encoding and decoding .avif files
-brew "libavif"
 # Graphics library to dynamically manipulate images
 brew "gd"
 # GNU multiple precision arithmetic library
 brew "gmp"
-# Cryptography and SSL/TLS Toolkit
-brew "openssl@3", link: true
 # General-purpose scripting language
 brew "php"
 # Dependency Manager for PHP
@@ -73,6 +73,8 @@ brew "p11-kit"
 brew "gnutls"
 # OpenType text shaping engine
 brew "harfbuzz"
+# New file format for still image compression
+brew "jpeg-xl"
 # Secure hashing function
 brew "libb2"
 # Subtitle renderer for the ASS/SSA subtitle format
@@ -99,8 +101,6 @@ brew "gh"
 brew "git"
 # Syntax-highlighting pager for git and diff output
 brew "git-delta"
-# Agent multiplexer that lives in your terminal
-brew "herdr"
 # Library for communicating with USB and Bluetooth HID devices
 brew "hidapi"
 # Review-first terminal diff viewer for agent-authored changesets
@@ -117,8 +117,6 @@ brew "jpeg"
 brew "jpegoptim"
 # Lightweight and flexible command-line JSON processor
 brew "jq"
-# Web search and scraping for agents
-brew "ketch"
 # Simple terminal UI for git commands
 brew "lazygit"
 # Asynchronous event library
@@ -127,12 +125,16 @@ brew "libevent"
 brew "libyaml"
 # Utility for directing compilation
 brew "make"
+# Remote terminal application
+brew "mosh"
 # Node version management
 brew "n"
 # Ambitious Vim-fork focused on extensibility and agility
 brew "neovim"
 # Open-source, cross-platform JavaScript runtime environment
 brew "node"
+# Cryptography and SSL/TLS Toolkit
+brew "openssl@3", link: true
 # PNG file optimizer
 brew "optipng"
 # Package compiler and linker metadata toolkit
@@ -165,8 +167,12 @@ brew "sevenzip"
 brew "starship"
 # Organize software neatly under a single directory tree (e.g. /usr/local)
 brew "stow"
+# Easiest, most secure way to use WireGuard and 2FA
+brew "tailscale"
 # Tool Command Language
 brew "tcl-tk@8"
+# Powerful free data recovery utility
+brew "testdisk"
 # Validating, recursive, caching DNS resolver
 brew "unbound"
 # Extremely fast Python package installer and resolver, written in Rust
@@ -189,10 +195,12 @@ brew "zsh"
 brew "zsh-autosuggestions"
 # Fish shell like syntax highlighting for zsh
 brew "zsh-syntax-highlighting"
+# OpenCode V2 - the AI coding agent for the terminal
+brew "anomalyco/tap/opencode-v2", trusted: true
 # Work with Linear issues, projects and teams from the command line
 brew "schpet/tap/linear", trusted: true
 # Stripe CLI utility
-brew "stripe/stripe-cli/stripe"
+brew "stripe/stripe-cli/stripe", trusted: true
 # Password manager that keeps all passwords secure behind one password
 cask "1password"
 # View, print, and comment on PDF documents
@@ -205,6 +213,8 @@ cask "arq"
 cask "beeper"
 # Control USB Cameras from an app
 cask "cameracontroller"
+# OpenAI's official ChatGPT desktop app
+cask "chatgpt"
 # OpenAI's coding agent that runs in your terminal
 cask "codex"
 # Node-based image, video and audio generator
@@ -217,10 +227,14 @@ cask "dash@6"
 cask "db-browser-for-sqlite"
 # Voice and text chat software
 cask "discord"
+# Data recovery software
+cask "disk-drill"
 # App to build and share containerised applications and microservices
 cask "docker-desktop"
 # Assign keys, and then decorate and label them
 cask "elgato-stream-deck"
+# Software custom-built for content creation
+cask "elgato-wave-link"
 # Collaborative team software
 cask "figma"
 # Web browser
@@ -230,7 +244,7 @@ cask "flux-app"
 cask "font-0xproto"
 cask "font-jetbrains-mono"
 cask "font-symbols-only-nerd-font"
-# GIT client
+# Git client
 cask "fork"
 # Terminal emulator that uses platform-native UI and GPU acceleration
 cask "ghostty"
@@ -244,6 +258,8 @@ cask "google-drive"
 cask "hammerspoon"
 # Open-source video transcoder
 cask "handbrake-app"
+# Local voice dictation
+cask "anomalyco/tap/hex", trusted: true
 # Free and open-source media player
 cask "iina"
 # Tool to optimise images to a smaller size
@@ -252,6 +268,8 @@ cask "imageoptim"
 cask "istat-menus"
 # App to manage software development and track bugs
 cask "linear"
+# Software for Logitech devices
+cask "logi-options+"
 # Screen and video recording software
 cask "loom"
 # Sandbox construction video game
@@ -262,6 +280,10 @@ cask "notion"
 cask "obs"
 # Knowledge base that works on top of a local folder of plain text Markdown files
 cask "obsidian"
+# AI coding agent desktop client
+cask "opencode-desktop"
+# IDE for orchestrating AI coding agents across terminals and worktrees
+cask "stablyai/orca/orca", trusted: true
 # Minecraft launcher
 cask "prismlauncher"
 # VPN client focusing on security
@@ -282,16 +304,16 @@ cask "spotify"
 cask "steam"
 # Dictation tool including LLM reformatting
 cask "superwhisper"
-# Messaging app with a focus on speed and security
-cask "telegram"
+# Minimal GUI for AI code agents
+cask "t3-code"
 # Unpacks archive files
 cask "the-unarchiver"
 # Open-source BitTorrent client
 cask "transmission"
+# Desktop application for Unsloth Studio
+cask "unsloth"
 # Open-source code editor
 cask "visual-studio-code"
-# Open-source code editor
-cask "visual-studio-code@insiders"
 # Native desktop client for WhatsApp
 cask "whatsapp"
 # REST, GraphQL and gRPC client
@@ -301,7 +323,6 @@ cask "zoom"
 vscode "adrianwilczynski.alpine-js-intellisense"
 vscode "alefragnani.bookmarks"
 vscode "andys8.jest-snippets"
-vscode "anthropic.claude-code"
 vscode "apollographql.vscode-apollo"
 vscode "astro-build.astro-vscode"
 vscode "balaenis.pi-x-ide"
@@ -336,14 +357,18 @@ vscode "ms-vscode-remote.remote-ssh"
 vscode "ms-vscode-remote.remote-ssh-edit"
 vscode "ms-vscode.cmake-tools"
 vscode "ms-vscode.cpp-devtools"
+vscode "ms-vscode.cpptools"
 vscode "ms-vscode.cpptools-extension-pack"
+vscode "ms-vscode.cpptools-themes"
 vscode "ms-vscode.remote-explorer"
+vscode "ms-vscode.remote-server"
 vscode "ms-vsliveshare.vsliveshare"
 vscode "mvllow.rose-pine"
 vscode "neilding.language-liquid"
 vscode "orta.vscode-jest"
 vscode "pkief.material-icon-theme"
 vscode "raczzalan.webgl-glsl-editor"
+vscode "redhat.vscode-xml"
 vscode "richie5um2.vscode-sort-json"
 vscode "ronnidc.nunjucks"
 vscode "sdras.vue-vscode-snippets"
@@ -362,5 +387,4 @@ vscode "vue.volar"
 vscode "wix.vscode-import-cost"
 vscode "wmaurer.change-case"
 vscode "xaver.clang-format"
-npm "@shopify/cli"
 npm "corepack"
