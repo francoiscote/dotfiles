@@ -7,6 +7,7 @@ local primaryOutputs = {
 
 local secondaryOutputs = {
   "AirPods Pro",
+  "Elgato Wave:3 MK.2",
   "External Headphones",
 }
 
