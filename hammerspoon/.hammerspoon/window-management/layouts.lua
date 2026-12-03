@@ -29,7 +29,7 @@ local browsers = windowFilter.new({
 local videos = windowFilter.new { ['YouTube'] = true, ['Twitch'] = true, ['Google Meet'] = true, ['zoom.us'] = true, ['VLC'] = true, ['Vial'] = true, ['Google Chrome'] = { allowTitles = 'Picture in Picture' }, ['OBS Studio'] = { allowTitles = '(.*)Windowed Projector(.*)' }, ['Arc'] = { allowRoles = 'AXSystemDialog' }, ['Slack'] = { allowTitles = '(.*)Huddle$' }, ['Oryx'] = true }
 local editors = windowFilter.new({ Code = true, Zed = true }):setCurrentSpace(true)
 local terminals = windowFilter.new({ "iTerm2", "Ghostty", "Rex" }):setCurrentSpace(true)
-local ai = windowFilter.new({ "T3 Code (Beta)", "ChatGPT" }):setCurrentSpace(true)
+local ai = windowFilter.new({ "T3 Code", "T3 Code (Beta)", "T3 Code (Nightly)", "ChatGPT", "OpenCode" }):setCurrentSpace(true)
 local todos = windowFilter.new({ "Linear" }):setCurrentSpace(true)
 local notes = windowFilter.new({ "Notion", "Obsidian", "Bear" }):setCurrentSpace(true)
 local figma = windowFilter.new({ "Figma" }):setCurrentSpace(true)
@@ -106,7 +106,7 @@ function export.workVideo(inverted)
   setLayoutWindows(figma, layout.main)
   setLayoutWindows(todos, layout.main)
   -- setLayoutWindows(ai, layout.main)
-  
+
   if hasVideo() then
     setLayoutWindows(browsers, layout.main)
     setLayoutWindows(editors, layout.main)
@@ -133,7 +133,7 @@ function export.workCode(inverted)
   pinTwitchWindows()
   local layout = inverted and areas.mediumSplitInverted or areas.mediumSplit
 
-  
+
   setLayoutWindows(editors, layout.main)
   setLayoutWindows(figma, layout.main)
   setLayoutWindows(terminals, layout.main)
@@ -147,8 +147,8 @@ end
 
 function export.workEven(mainNotes)
   pinTwitchWindows()
-  
-  
+
+
   if mainNotes then
     setLayoutWindows(browsers, areas.evenSplit.leftFull)
     setLayoutWindows(terminals, areas.evenSplit.leftFull)
@@ -182,15 +182,26 @@ function export.workMax()
     end
     return
   end
-  helpers.maximiseFilteredWindows(editors)
-  helpers.maximiseFilteredWindows(figma)
-  helpers.maximiseFilteredWindows(videos)
-  helpers.maximiseFilteredWindows(todos)
-  
-  grid.setFilteredWindowsToCell(browsers, areas.custom.largeTall)
+
+  grid.setFilteredWindowsToCell(browsers, areas.custom.mediumTall)
+  grid.setFilteredWindowsToCell(editors, areas.custom.large)
   grid.setFilteredWindowsToCell(terminals, areas.custom.large)
+  grid.setFilteredWindowsToCell(videos, areas.custom.large)
   grid.setFilteredWindowsToCell(ai, areas.custom.large)
   grid.setFilteredWindowsToCell(notes, areas.custom.large)
+  grid.setFilteredWindowsToCell(todos, areas.custom.large)
+  helpers.maximiseFilteredWindows(figma)
+end
+
+function export.workMaxMax()
+  pinTwitchWindows()
+  for _, filter in ipairs({ editors, figma, terminals, browsers, notes, videos, todos, ai }) do
+    if twitchMode.isEnabled() then
+      setLayoutWindows(filter, "0,0 12x12")
+    else
+      helpers.maximiseFilteredWindows(filter)
+    end
+  end
 end
 
 return export

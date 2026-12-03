@@ -24,7 +24,7 @@ local hyperBindings = {
   { hyper,      "k", "Visual Studio Code" },
   -- { hyper,      "l", "Ghostty" },
   { hyper,      "l", "Rex" },
-  { hyper,      ";", "T3 Code (Beta)" },
+  { hyper,      ";", "T3 Code (Nightly)" },
   { hyperShift,  ";", "Figma" },
 
   -- Bottom Row: Email, Calendar and ToDos
