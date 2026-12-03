@@ -86,6 +86,7 @@ local hyperBindings = {
         .workEven(true)
   end },
   { hyper,      "r", layouts.workMax },
+  { hyperShift, "r", layouts.workMaxMax },
 
   { hyper,      "1", setFocusedWindowToArea(areas.custom.smallLeft) },
   { hyperShift, "1", setFocusedWindowToAreaWithLargeMargins(areas.custom.smallLeft) },
